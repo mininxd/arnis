@@ -8,7 +8,24 @@ if (window.__TAURI__) {
 } else {
   function dummyFunc() { }
   window.__TAURI__ = { event: { listen: dummyFunc } };
-  invoke = dummyFunc;
+  invoke = async function(cmd, args) {
+    console.log(`Mocked invoke: ${cmd}`, args);
+    switch (cmd) {
+      case 'gui_get_version': return 'Web Preview';
+      case 'gui_get_platform': return 'web';
+      case 'gui_get_update_info': return { update_available: false };
+      case 'gui_get_3d_model_attributions': return [];
+      case 'gui_get_default_save_path': return '/web/saves';
+      case 'gui_set_save_path': return args.path;
+      case 'gui_pick_save_directory': return args.startPath || '/web/saves';
+      case 'gui_create_world': return 'New_World';
+      case 'gui_clear_tile_caches': return 'Cache cleared';
+      case 'gui_start_generation': return null;
+      case 'gui_show_in_folder': return null;
+      case 'gui_get_world_map_data': return null;
+      default: return null;
+    }
+  };
 }
 
 const DEFAULT_LOCALE_PATH = `./locales/en.json`;

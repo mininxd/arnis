@@ -1,0 +1,14 @@
+{
+  "name": "arnis",
+  "version": "1.0.0",
+  "description": "<img src=\"assets/git/banner.png\" width=\"100%\" alt=\"Banner\">",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.0.13"
+  }
+}

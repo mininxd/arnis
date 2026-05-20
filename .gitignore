@@ -53,3 +53,5 @@ gen/
 /flake/*
 !/flake/flake.nix
 !/flake/flake.lock
+node_modules/
+dist/
